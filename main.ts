@@ -1,12 +1,7 @@
-// Honest restart-required one-liner entry.
-// The joke works by treating the polite "Remind me later" button as
-// pure decoration: the countdown is already final, so the unsaved tabs
-// that were counting on a later that never arrives are simply out of it.
-import { mkdirSync, writeFileSync } from "node:fs";
+const fs = require("fs");
 
 const line =
-  "Restart required in 4 minutes: 'Remind me later' was decorative, " +
-  "and your 40 unsaved tabs are out of later.";
+  "Restart required to install updates. We waited for your 40 unsaved tabs and that 99% download — honestly, bad timing is the feature. [Restart now] [Mid-screen-share]";
 
-mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", line + "\n", "utf8");
+fs.mkdirSync("/output", { recursive: true });
+fs.writeFileSync("/output/entry.txt", line + "\n");
